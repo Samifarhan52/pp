@@ -290,11 +290,21 @@ function initUI() {
   const menuBtn = document.getElementById("menuToggle");
   const nav = document.getElementById("mainNav");
   if (menuBtn && nav) {
+    const iconMenu = menuBtn.querySelector(".icon-menu");
+    const iconClose = menuBtn.querySelector(".icon-close");
+    const setMenuOpen = (isOpen) => {
+      nav.classList.toggle("open", isOpen);
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+      if (iconMenu && iconClose) {
+        iconMenu.style.display = isOpen ? "none" : "block";
+        iconClose.style.display = isOpen ? "block" : "none";
+      }
+    };
     menuBtn.addEventListener("click", () => {
-      nav.classList.toggle("open");
+      setMenuOpen(!nav.classList.contains("open"));
     });
     nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => nav.classList.remove("open"));
+      link.addEventListener("click", () => setMenuOpen(false));
     });
   }
 
