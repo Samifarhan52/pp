@@ -73,7 +73,7 @@ const ADDON_COSTS = {
 const state = {
   moveType: "local",
   sizeIndex: 1,
-  pickup: "Wilson Garden / Lakkasandra",
+  pickup: "Koramangala",
   drop: DROP_OPTIONS.local[0],
   addons: new Set(["crate"]),
   name: "",
