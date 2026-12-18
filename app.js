@@ -157,7 +157,7 @@ function buildWhatsAppUrl() {
   if (state.addons.has("appliance")) addonNames.push("Appliance Uninstall");
 
   const lines = [
-    "Hello Pari Packers and Movers,",
+    "Hello Packers & Movers,",
     "I would like a locked quote for my move:",
     `• Move Type: ${state.moveType.toUpperCase()} (${sizeObj.label})`,
     `• Pickup: ${state.pickup}`,
@@ -241,8 +241,8 @@ function initQuoteEstimator() {
       toast.classList.add("visible");
       return;
     }
-    const refId = "PARI-" + Math.floor(1000 + Math.random() * 9000);
-    toast.textContent = `Callback booked (${refId})! Our Wilson Garden dispatch team will call ${phoneVal} within 5 minutes.`;
+    const refId = "MOVE-" + Math.floor(1000 + Math.random() * 9000);
+    toast.textContent = `Callback booked (${refId})! Our Bengaluru dispatch team will call ${phoneVal} within 5 minutes.`;
     toast.classList.add("visible");
   });
 
