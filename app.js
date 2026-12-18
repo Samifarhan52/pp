@@ -319,7 +319,42 @@ function initUI() {
   });
 }
 
+function initHeroFlip() {
+  const el = document.getElementById("heroFlipWord");
+  if (!el) return;
+
+  const phrases = [
+    "Your Home.",
+    "Office & IT.",
+    "Cars & Bikes.",
+    "Pan-India Moves."
+  ];
+  let idx = 0;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  setInterval(() => {
+    el.classList.remove("is-active");
+    el.classList.add("is-out");
+
+    setTimeout(() => {
+      idx = (idx + 1) % phrases.length;
+      el.textContent = phrases[idx];
+      el.classList.remove("is-out");
+      el.classList.add("is-in");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          el.classList.remove("is-in");
+          el.classList.add("is-active");
+        });
+      });
+    }, 280);
+  }, 2600);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initUI();
+  initHeroFlip();
   initQuoteEstimator();
 });

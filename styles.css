@@ -367,6 +367,41 @@ button, input, select {
   color: var(--accent);
 }
 
+.flip-wrap {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+  perspective: 500px;
+}
+
+.flip-word {
+  display: inline-block;
+  transform-origin: center bottom;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+}
+
+.flip-word.is-out {
+  opacity: 0;
+  transform: translateY(-45%) rotateX(45deg);
+}
+
+.flip-word.is-in {
+  opacity: 0;
+  transform: translateY(45%) rotateX(-45deg);
+}
+
+.flip-word.is-active {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-word {
+    transition: none;
+  }
+}
+
 .hero-lead {
   font-size: 1.08rem;
   color: var(--text-muted);
@@ -452,11 +487,6 @@ button, input, select {
   gap: 11px;
 }
 
-.floating-top {
-  top: 16px;
-  left: 16px;
-}
-
 .floating-bottom {
   bottom: 16px;
   right: 16px;
@@ -474,11 +504,6 @@ button, input, select {
 .floating-icon.orange {
   background: var(--accent-soft);
   color: var(--accent);
-}
-
-.floating-icon.green {
-  background: var(--emerald-soft);
-  color: var(--emerald);
 }
 
 .floating-title {
